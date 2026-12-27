@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1607 498" role="img" aria-labelledby="t"><title id="t">Arquitetura do Encaixaí</title>
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#1e1e1e" stroke-width="1.6"/></marker></defs>
+<rect width="100%" height="100%" rx="12" fill="#fff"/><g fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round">
+<polyline points="166.0,169.8 226.0,169.8" marker-end="url(#s)" marker-start="url(#s)"/>
+<polyline points="369.5,169.8 431.7,169.8" marker-end="url(#s)" marker-start="url(#s)"/>
+<polyline points="605.8,169.8 619.9,169.8 619.9,267.5 844.6,267.5" marker-end="url(#s)"/>
+<polyline points="1002.9,288.2 1032.9,288.2 1032.9,215.9 1062.9,215.9" marker-end="url(#s)"/>
+<polyline points="1062.9,199.9 1032.9,199.9 1032.9,157.8 605.8,157.8" marker-end="url(#s)"/>
+<polyline points="1270.3,192.9 1293.3,192.9 1293.3,67.0 1330.3,67.0" marker-end="url(#s)" marker-start="url(#s)"/>
+<polyline points="1270.3,202.9 1307.3,202.9 1307.3,181.0 1330.3,181.0" marker-end="url(#s)" marker-start="url(#s)"/>
+<polyline points="1270.3,212.9 1307.3,212.9 1307.3,297.8 1330.3,297.8" marker-end="url(#s)" marker-start="url(#s)"/>
+<polyline points="1270.3,222.9 1293.3,222.9 1293.3,430.7 1330.3,430.7" marker-end="url(#s)" marker-start="url(#s)"/>
+<polyline points="356.3,352.5 429.5,352.5" marker-end="url(#s)"/>
+<polyline points="607.9,352.5 619.9,352.5 619.9,364.2 1307.3,364.2 1307.3,313.8 1330.3,313.8" marker-end="url(#s)"/>
+<polyline points="607.9,340.5 832.6,340.5 832.6,288.2 844.6,288.2" marker-end="url(#s)"/>
+<rect x="40.0" y="142.83" width="120.0" height="54.0" rx="12" fill="#fff"/>
+<rect x="232.02" y="142.83" width="131.5" height="54.0" rx="3" fill="#fff"/>
+<rect x="437.65" y="142.83" width="162.2" height="54.0" rx="3" fill="#fff"/>
+<rect x="850.62" y="250.24" width="146.3" height="76.0" rx="3" fill="#fff"/>
+<rect x="1068.92" y="180.91" width="195.4" height="54.0" rx="3" fill="#fff"/>
+<rect x="1336.34" y="40.0" width="180.2" height="54.0" rx="3" fill="#fff"/>
+<rect x="1336.34" y="154.0" width="191.7" height="54.0" rx="3" fill="#fff"/>
+<rect x="1336.34" y="268.0" width="151.6" height="75.7" rx="3" fill="#fff"/>
+<rect x="1336.34" y="403.66" width="230.8" height="54.0" rx="3" fill="#fff"/>
+<rect x="245.21" y="325.49" width="105.1" height="54.0" rx="12" fill="#fff"/>
+<rect x="435.52" y="325.49" width="166.4" height="54.0" rx="3" fill="#fff"/>
+</g><g fill="#1e1e1e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle">
+<rect x="634.8" y="255.0" width="183.0" height="25" fill="#fff"/>
+<text x="726.3" y="273.5">mensagem recebida</text>
+<rect x="879.0" y="145.3" width="89.6" height="25" fill="#fff"/>
+<text x="923.8" y="163.8">resposta</text>
+<rect x="632.8" y="328.0" width="187.0" height="25" fill="#fff"/>
+<text x="726.3" y="346.5">documento enviado</text>
+<text x="100.0" y="175.8">Cliente</text>
+<text x="297.8" y="175.8">WhatsApp</text>
+<text x="518.7" y="175.8">Evolution Go</text>
+<text x="923.8" y="281.7">RabbitMQ</text>
+<text x="923.8" y="306.7">CloudAMQP</text>
+<text x="1166.6" y="213.9">Worker e Agente</text>
+<text x="1426.4" y="73.0">9router</text>
+<text x="1432.2" y="187.0">Google Calendar</text>
+<text x="1412.1" y="311.8">PostgreSQL</text>
+<text x="1451.7" y="436.7">Embeddings</text>
+<text x="297.8" y="358.5">Dono</text>
+<text x="518.7" y="358.5">API FastAPI</text>
+</g></svg>

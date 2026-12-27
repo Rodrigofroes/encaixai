@@ -1,0 +1,26 @@
+# Vale para o projeto inteiro; api/ e web/ têm as próprias regras.
+
+# Segredos
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*service-account*.json
+*credentials*.json
+
+# Dados de clientes
+backups/
+*.dump
+qrcode*.png
+
+# Gerados e locais
+.venv/
+node_modules/
+.next/
+__pycache__/
+*.log
+.DS_Store
+.claude/settings.local.json

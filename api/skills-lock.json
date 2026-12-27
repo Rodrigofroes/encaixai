@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "api-design": {
+      "commit": "40de59afeb0e345d880c9847ee7e4abaf77a918e",
+      "computedHash": "81d497a208fd9e18972b4a4a6fadc1a1af1de691382f02fd6d387bb505160a78",
+      "skillPath": "skills/api-design/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "fastapi-pro": {
+      "commit": "70927355f27b692842e73e5acad9f19aeac882bf",
+      "computedHash": "c35a2e74a84375c5d9c56efdc112ddc611c647b754cb9e9757effdf4e3f87fee",
+      "skillPath": "cli-tool/components/skills/development/fastapi-pro/SKILL.md",
+      "source": "davila7/claude-code-templates",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

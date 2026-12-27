@@ -1,0 +1,64 @@
+# Serviços locais. RabbitMQ fica no CloudAMQP e o 9router roda na máquina (fora daqui).
+name: secretaria
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: secretaria
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/01-evogo-databases.sql:/docker-entrypoint-initdb.d/01-evogo-databases.sql:ro
+      - ./sql/001_init.sql:/docker-entrypoint-initdb.d/02-schema.sql:ro
+      - ./sql/002_holidays.sql:/docker-entrypoint-initdb.d/03-holidays.sql:ro
+      - ./sql/003_attendee_guardrail.sql:/docker-entrypoint-initdb.d/04-attendee-guardrail.sql:ro
+      - ./sql/004_users_sessions.sql:/docker-entrypoint-initdb.d/05-users-sessions.sql:ro
+      - ./sql/005_agent_pause.sql:/docker-entrypoint-initdb.d/06-agent-pause.sql:ro
+      - ./sql/006_appointment_notices.sql:/docker-entrypoint-initdb.d/07-appointment-notices.sql:ro
+    healthcheck:
+      # -h 127.0.0.1: durante o init o Postgres só escuta no socket, então isto só passa com o schema aplicado
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d secretaria"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 1g
+
+  evolution-go:
+    image: evoapicloud/evolution-go:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SERVER_PORT: 8080
+      CLIENT_NAME: evolution
+      GLOBAL_API_KEY: ${EVOLUTION_GLOBAL_API_KEY:-}
+      POSTGRES_AUTH_DB: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/evogo_auth?sslmode=disable
+      POSTGRES_USERS_DB: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/evogo_users?sslmode=disable
+      DATABASE_SAVE_MESSAGES: "false"
+      WEBHOOK_FILES: "true"
+      CONNECT_ON_STARTUP: "true"
+      AMQP_URL: ${AMQP_URL:-}
+      AMQP_GLOBAL_ENABLED: "false"
+      LOGTYPE: console
+      OS_NAME: Evolution GO
+    mem_limit: 512m
+
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-arm64-1.10
+    command: ["--model-id", "intfloat/multilingual-e5-small", "--port", "80", "--tokenization-workers", "2", "--max-batch-tokens", "2048", "--max-client-batch-size", "8"]
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - hf-cache:/data
+    restart: unless-stopped
+    mem_limit: 2g
+
+volumes:
+  pgdata:
+  hf-cache:

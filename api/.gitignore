@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Ambiente e segredos
+.env
+secrets/
+
+# Arquivos enviados pela API (mantém apenas a pasta)
+storage/*
+!storage/.gitkeep
+
+# Docker
+.cache/
+
+# macOS
+.DS_Store
+
+# Dados locais
+qrcode.png
+
+# Cópias do banco (contêm dados de clientes)
+backups/

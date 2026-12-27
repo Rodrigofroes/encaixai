@@ -1,0 +1,36 @@
+[project]
+name = "encaixai"
+version = "0.1.0"
+description = "Agente de IA para WhatsApp: FastAPI, LangGraph, RabbitMQ (CloudAMQP), Google Calendar e Evolution Go"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3",
+    "langgraph>=0.2",
+    "langgraph-checkpoint-postgres>=2.0",
+    "langchain-openai>=0.2",
+    "openai>=1.50",
+    "aio-pika>=9.4",
+    "httpx>=0.27",
+    "requests>=2.32",
+    "google-auth>=2.35",
+    "structlog>=24.4",
+    "pyjwt>=2.10",
+    "argon2-cffi>=23.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
